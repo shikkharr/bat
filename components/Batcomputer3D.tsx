@@ -1,8 +1,7 @@
 'use client';
-import { Canvas } from '@react-three/fiber';
+import { Canvas, useFrame } from '@react-three/fiber';
 import { Environment, Grid } from '@react-three/drei';
 import { Suspense, useEffect, useState, useRef } from 'react';
-import { useFrame } from '@react-three/fiber';
 import * as THREE from 'three';
 
 function Scene() {
@@ -10,6 +9,7 @@ function Scene() {
   const outerRingRef = useRef<THREE.Mesh>(null);
   const innerRingRef = useRef<THREE.Mesh>(null);
   const targetRotationY = useRef(0);
+  const elapsedTimeRef = useRef(0);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -20,13 +20,14 @@ function Scene() {
     return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
+    elapsedTimeRef.current += delta;
+
     if (meshGroupRef.current) {
       // Continuously spin idle but smoothly accelerate towards the scroll-based rotation
-      // creating a very responsive parallax rotation effect!
       meshGroupRef.current.rotation.y += (targetRotationY.current - meshGroupRef.current.rotation.y) * 0.1;
-      // Add slight floating hover
-      meshGroupRef.current.position.y = Math.sin(state.clock.elapsedTime) * 0.2;
+      // Add slight floating hover using internal delta timer instead of THREE.Clock
+      meshGroupRef.current.position.y = Math.sin(elapsedTimeRef.current) * 0.2;
     }
 
     if (outerRingRef.current) {

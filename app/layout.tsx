@@ -15,8 +15,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${anton.variable} ${jetbrains.variable} scroll-smooth`}>
-      <body className="bg-deep-shadow text-white relative min-h-screen selection:bg-bat-silver selection:text-deep-shadow antialiased">
+    <html lang="en" suppressHydrationWarning className={`${anton.variable} ${jetbrains.variable} scroll-smooth`}>
+      <body suppressHydrationWarning className="bg-deep-shadow text-white relative min-h-screen selection:bg-bat-silver selection:text-deep-shadow antialiased">
         <StringOfLight />
         <Navbar />
         <main className="relative z-10">{children}</main>

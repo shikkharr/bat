@@ -41,3 +41,22 @@ body {
   outline: 2px solid var(--color-bat-silver);
   outline-offset: 2px;
 }
+
+/* Custom Chatbot Scrollbar */
+.chatbot-scrollbar::-webkit-scrollbar {
+  width: 5px;
+}
+
+.chatbot-scrollbar::-webkit-scrollbar-track {
+  background: rgba(24, 24, 27, 0.5);
+}
+
+.chatbot-scrollbar::-webkit-scrollbar-thumb {
+  background: rgba(39, 39, 42, 0.8);
+  border-radius: 2px;
+}
+
+.chatbot-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgba(74, 222, 128, 0.4);
+}
+
